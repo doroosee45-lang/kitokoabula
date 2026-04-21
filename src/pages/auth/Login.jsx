@@ -111,9 +111,14 @@ const Login = () => {
                     <span className="ml-2 text-sm text-gray-600">Se souvenir de moi</span>
                   </label>
                   
-                  <a href="#" className="text-sm text-blue-600 hover:text-blue-700">
+                  {/* FIX: <a href="#"> remplacé par <button> pour l'accessibilité */}
+                  <button
+                    type="button"
+                    onClick={() => toast('Fonctionnalité à venir', { icon: 'ℹ️' })}
+                    className="text-sm text-blue-600 hover:text-blue-700 bg-transparent border-none cursor-pointer"
+                  >
                     Mot de passe oublié ?
-                  </a>
+                  </button>
                 </div>
                 
                 <button

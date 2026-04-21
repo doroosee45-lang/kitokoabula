@@ -169,7 +169,7 @@ const testimonials = [
       transition={{ duration: 0.8 }}
       className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold mb-4 leading-tight drop-shadow-lg"
     >
-      Concevoir, Optimiser, Digitaliser
+   Architecture, Innovation, Excellence
     </motion.h1>
     
     {/* Ligne décorative */}

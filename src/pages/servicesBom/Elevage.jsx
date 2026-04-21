@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import { createPortal } from 'react-dom';
 import { useNavigate } from 'react-router-dom';
 import {
@@ -76,16 +76,21 @@ const SecteurPage = ({ secteurKey, heroTitle, heroSubtitle, heroImages }) => {
   const { getProjects, fetchProjects, deleteProject } = useSecteur();
   const projects = getProjects(secteurKey);
 
-  const [loading, setLoading]           = useState(true);
-  const [selectedProject, setSelected]  = useState(null);
-  const [lightboxIndex, setLightboxIndex] = useState(null);
+  const [loading, setLoading]               = useState(true);
+  const [selectedProject, setSelected]      = useState(null);
+  const [lightboxIndex, setLightboxIndex]   = useState(null);
   const [confirmDeleteId, setConfirmDelete] = useState(null);
 
-  // ✅ FIX PRINCIPAL : charger les projets depuis le backend au montage
-  useEffect(() => {
+  // FIX: fetchProjects stabilisé avec useCallback pour pouvoir l'inclure
+  // dans le tableau de dépendances sans boucle infinie
+  const stableFetch = useCallback(() => {
     setLoading(true);
     fetchProjects(secteurKey).finally(() => setLoading(false));
-  }, [secteurKey]);
+  }, [secteurKey, fetchProjects]);
+
+  useEffect(() => {
+    stableFetch();
+  }, [stableFetch]);
 
   const getProjectId = (p) => p?._id || p?.id;
   const isUserProject = (p) => !!p?._id;
@@ -154,15 +159,12 @@ const SecteurPage = ({ secteurKey, heroTitle, heroSubtitle, heroImages }) => {
           <p className="text-sm text-gray-500">
             {loading ? 'Chargement...' : `${projects.length} projet${projects.length !== 1 ? 's' : ''}`}
           </p>
-         
         </div>
       </section>
 
       {/* Grille */}
       <section className="py-16">
         <div className="container mx-auto px-4">
-
-          {/* Skeletons pendant le chargement */}
           {loading ? (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
               {[1,2,3].map(i => (
@@ -232,7 +234,7 @@ const SecteurPage = ({ secteurKey, heroTitle, heroSubtitle, heroImages }) => {
                 <h3 className="font-semibold text-gray-800 mb-3">Galerie</h3>
                 <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
                   {selectedProject.images.map((img, i) => (
-                    <img key={i} src={img} alt={`Image ${i + 1}`}
+                    <img key={i} src={img} alt={`Vue ${i + 1}`}
                       className="w-full h-40 object-cover rounded-lg cursor-pointer hover:opacity-80 hover:scale-105 transition"
                       onClick={() => setLightboxIndex(i)} />
                   ))}

@@ -14,7 +14,7 @@ const Register = () => {
     phone: '',
     password: '',
     confirmPassword: '',
-    role: 'Client', // Valeur par défaut
+    role: 'Client',
     acceptTerms: false
   });
   const navigate = useNavigate();
@@ -29,24 +29,22 @@ const Register = () => {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    
-    // Validations simples
+
     if (!formData.name || !formData.email || !formData.password || !formData.confirmPassword) {
       toast.error('Veuillez remplir tous les champs obligatoires');
       return;
     }
-    
+
     if (formData.password !== formData.confirmPassword) {
       toast.error('Les mots de passe ne correspondent pas');
       return;
     }
-    
+
     if (!formData.acceptTerms) {
-      toast.error('Vous devez accepter les conditions d\'utilisation');
+      toast.error("Vous devez accepter les conditions d'utilisation");
       return;
     }
-    
-    // Simulation d'inscription
+
     toast.success('Inscription réussie ! Redirection...');
     setTimeout(() => {
       navigate('/dashboard');
@@ -56,17 +54,17 @@ const Register = () => {
   return (
     <div className="min-h-screen pt-20 flex items-center justify-center relative">
       {/* Image de fond avec overlay */}
-      <div 
+      <div
         className="absolute inset-0 bg-cover bg-center bg-no-repeat"
-        style={{ 
-          backgroundImage: `url(${images.hero || ''})` 
+        style={{
+          backgroundImage: `url(${images.hero || ''})`
         }}
       >
         <div className="absolute inset-0 bg-black bg-opacity-50"></div>
       </div>
-      
+
       <Toaster position="top-right" />
-      
+
       <div className="container mx-auto px-4 py-12 relative z-10">
         <div className="max-w-md mx-auto">
           <motion.div
@@ -77,15 +75,15 @@ const Register = () => {
           >
             {/* Header */}
             <div className="bg-gradient-to-r from-blue-600 to-purple-600 p-8 text-white text-center">
-              <img 
+              <img
                 src={images.projet2}
-                alt="Bim professionnel" 
+                alt="Bim professionnel"
                 className="h-16 mx-auto mb-4"
               />
               <h2 className="text-2xl font-bold">Créer un compte</h2>
               <p className="text-blue-100">Rejoignez notre plateforme</p>
             </div>
-            
+
             {/* Form */}
             <div className="p-8">
               <form onSubmit={handleSubmit} className="space-y-6">
@@ -109,7 +107,7 @@ const Register = () => {
                     />
                   </div>
                 </div>
-                
+
                 {/* Email */}
                 <div>
                   <label className="block text-sm font-medium text-gray-700 mb-2">
@@ -130,7 +128,7 @@ const Register = () => {
                     />
                   </div>
                 </div>
-                
+
                 {/* Téléphone (optionnel) */}
                 <div>
                   <label className="block text-sm font-medium text-gray-700 mb-2">
@@ -150,7 +148,7 @@ const Register = () => {
                     />
                   </div>
                 </div>
-                
+
                 {/* Rôle */}
                 <div>
                   <label className="block text-sm font-medium text-gray-700 mb-3">
@@ -162,8 +160,8 @@ const Register = () => {
                         key={role}
                         className={`
                           relative flex items-center justify-center p-3 border rounded-lg cursor-pointer
-                          ${formData.role === role 
-                            ? 'bg-blue-50 border-blue-500 ring-2 ring-blue-200' 
+                          ${formData.role === role
+                            ? 'bg-blue-50 border-blue-500 ring-2 ring-blue-200'
                             : 'border-gray-300 hover:bg-gray-50'
                           }
                         `}
@@ -185,7 +183,7 @@ const Register = () => {
                     ))}
                   </div>
                 </div>
-                
+
                 {/* Mot de passe */}
                 <div>
                   <label className="block text-sm font-medium text-gray-700 mb-2">
@@ -217,7 +215,7 @@ const Register = () => {
                     </button>
                   </div>
                 </div>
-                
+
                 {/* Confirmation mot de passe */}
                 <div>
                   <label className="block text-sm font-medium text-gray-700 mb-2">
@@ -249,7 +247,7 @@ const Register = () => {
                     </button>
                   </div>
                 </div>
-                
+
                 {/* Conditions d'utilisation */}
                 <div className="flex items-start">
                   <div className="flex items-center h-5">
@@ -263,12 +261,21 @@ const Register = () => {
                     />
                   </div>
                   <div className="ml-3 text-sm">
+                    {/* FIX: <a href="#"> remplacés par <Link> avec routes valides */}
                     <label className="font-medium text-gray-700">
-                      J'accepte les <a href="#" className="text-blue-600 hover:text-blue-700">conditions d'utilisation</a> et la <a href="#" className="text-blue-600 hover:text-blue-700">politique de confidentialité</a> <span className="text-red-500">*</span>
+                      J'accepte les{' '}
+                      <Link to="/terms" className="text-blue-600 hover:text-blue-700">
+                        conditions d'utilisation
+                      </Link>{' '}
+                      et la{' '}
+                      <Link to="/privacy" className="text-blue-600 hover:text-blue-700">
+                        politique de confidentialité
+                      </Link>{' '}
+                      <span className="text-red-500">*</span>
                     </label>
                   </div>
                 </div>
-                
+
                 <button
                   type="submit"
                   className="w-full px-6 py-3 bg-gradient-to-r from-blue-600 to-purple-600 text-white rounded-lg hover:from-blue-700 hover:to-purple-700 transition-colors duration-300 font-semibold text-lg"
@@ -276,7 +283,7 @@ const Register = () => {
                   S'inscrire
                 </button>
               </form>
-              
+
               {/* Lien vers connexion */}
               <div className="mt-6 text-center">
                 <p className="text-sm text-gray-600">
